@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #FAF7F2;
+  --color-paper-warm: #F3ECE1;
+  --color-paper-card: #FFFDF9;
+  --color-paper-border: #E5DAC9;
+  --color-crimson: #8C1D18;
+  --color-crimson-hover: #A8241E;
+  --color-crimson-deep: #6B1410;
+  --color-gold: #B08D57;
+  --color-gold-light: #D8BF93;
+  --color-ink: #1F1B18;
+  --color-ink-body: #453E38;
+  --color-ink-muted: #7A7067;
+
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, .font-serif-title {
+    font-family: var(--font-serif);
+  }
+}
+
+/* 宣纸微质感背景 */
+.paper-texture {
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(rgba(176, 141, 87, 0.06) 1px, transparent 0),
+    radial-gradient(rgba(140, 29, 24, 0.03) 1px, transparent 0);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* 史志书页双线边框 */
+.chronicle-frame {
+  border: 1px solid rgba(176, 141, 87, 0.35);
+  box-shadow:
+    inset 0 0 0 3px rgba(250, 247, 242, 0.85),
+    inset 0 0 0 4px rgba(176, 141, 87, 0.22);
+}
+
+/* 印章样式 */
+.seal-stamp {
+  font-family: var(--font-serif);
+  border: 1.5px solid #8C1D18;
+  color: #8C1D18;
+  background: rgba(140, 29, 24, 0.04);
+  letter-spacing: 0.08em;
+}
+
+/* 历史图片统一柔和暖调 */
+.archival-photo {
+  filter: sepia(0.08) contrast(1.03);
+  transition: filter 0.35s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .archival-photo,
+.archival-photo:hover {
+  filter: sepia(0.02) contrast(1.05);
+}
+
+/* 隐藏横向滚动条但保留滑动能力 */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 移动端底部安全区留白 */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
