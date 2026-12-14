@@ -3,6 +3,8 @@ import { PERIOD_1_EVENTS } from './events/period1';
 import { PERIOD_2_EVENTS } from './events/period2';
 import { PERIOD_3_EVENTS } from './events/period3';
 import { PERIOD_4_EVENTS } from './events/period4';
+import { PERIOD_1_CONNECTORS } from './events/connectors1';
+import { PERIOD_234_CONNECTORS } from './events/connectors234';
 import { FIGURES } from './figures';
 import type {
   EventCategory,
@@ -20,7 +22,17 @@ export const EVENTS: HistoricalEvent[] = [
   ...PERIOD_2_EVENTS,
   ...PERIOD_3_EVENTS,
   ...PERIOD_4_EVENTS,
+  ...PERIOD_1_CONNECTORS,
+  ...PERIOD_234_CONNECTORS,
 ].sort((a, b) => a.sortOrder - b.sortOrder);
+
+export const MAJOR_EVENTS: HistoricalEvent[] = EVENTS.filter(
+  (e) => e.significance === 'major',
+);
+
+export const MINOR_EVENTS: HistoricalEvent[] = EVENTS.filter(
+  (e) => e.significance === 'minor',
+);
 
 export const EVENT_CATEGORIES: EventCategory[] = [
   '重要会议',
@@ -56,6 +68,10 @@ export function getPeriodById(id: PeriodId): HistoricalPeriod | undefined {
 
 export function getEventById(id: string): HistoricalEvent | undefined {
   return eventMap.get(id);
+}
+
+export function getEventSequenceIndex(eventId: string): number {
+  return EVENTS.findIndex((e) => e.id === eventId) + 1;
 }
 
 export function getFigureById(id: string): HistoricalFigure | undefined {
@@ -134,6 +150,7 @@ export function searchHistory(rawQuery: string): SearchResult {
       String(event.year),
       event.location,
       event.category,
+      event.significance === 'major' ? '重大事件 里程碑' : '脉络衔接 阶段节点',
       period?.name ?? '',
       event.tags.join(' '),
       event.summary,

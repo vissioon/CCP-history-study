@@ -18,6 +18,8 @@ export type FigureGroup =
   | '开国将帅'
   | '建设楷模与科学家';
 
+export type EventSignificance = 'major' | 'minor';
+
 export interface HistoricalPeriod {
   id: PeriodId;
   order: number;
@@ -50,6 +52,7 @@ export interface HistoricalEvent {
   dateDisplay: string;
   year: number;
   sortOrder: number;
+  significance: EventSignificance;
   periodId: PeriodId;
   location: string;
   category: EventCategory;
@@ -60,9 +63,9 @@ export interface HistoricalEvent {
   keyPoints: string[];
   impact: string[];
   quote?: HistoricalQuote;
-  image: string;
-  imageCaption: string;
-  imageCredit: string;
+  image?: string;
+  imageCaption?: string;
+  imageCredit?: string;
   relatedFigures: EventFigureLink[];
   featured?: boolean;
 }

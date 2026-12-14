@@ -15,6 +15,8 @@ const eventFiles = [
   'src/data/events/period2.ts',
   'src/data/events/period3.ts',
   'src/data/events/period4.ts',
+  'src/data/events/connectors1.ts',
+  'src/data/events/connectors234.ts',
 ];
 
 const eventIds = new Set();
