@@ -98,7 +98,7 @@ export function FigureDetailPage() {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Calendar className="h-4 w-4 text-[#B08D57]" />
-                关联重大历史事件：{relatedEvents.length} 件
+                关联历史事件：{relatedEvents.length} 件
               </span>
             </div>
 
@@ -235,7 +235,7 @@ export function FigureDetailPage() {
             <div className="flex items-center justify-between border-b border-[#E5DAC9] pb-3">
               <h2 className="flex items-center gap-2 font-serif-title text-base font-bold text-[#1F1B18]">
                 <Calendar className="h-4 w-4 text-[#8C1D18]" />
-                参与的重大历史事件
+                参与的历史事件脉络
               </h2>
               <span className="text-xs text-[#7A7067]">
                 {relatedEvents.length} 件
@@ -253,9 +253,20 @@ export function FigureDetailPage() {
                     className="group block rounded-sm border border-[#E5DAC9]/80 bg-[#FAF7F2]/70 p-3.5 transition hover:border-[#8C1D18]/50 hover:bg-[#FAF7F2]"
                   >
                     <div className="flex items-center justify-between gap-2 text-xs">
-                      <span className="font-serif-title font-bold text-[#8C1D18]">
-                        {event.year}年
-                      </span>
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-serif-title font-bold text-[#8C1D18]">
+                          {event.year}年
+                        </span>
+                        <span
+                          className={`rounded-xs px-1.5 py-0.5 text-[10px] font-medium ${
+                            event.significance === 'major'
+                              ? 'bg-[#8C1D18]/10 text-[#8C1D18]'
+                              : 'bg-[#B08D57]/15 text-[#8A6A36]'
+                          }`}
+                        >
+                          {event.significance === 'major' ? '重大' : '衔接'}
+                        </span>
+                      </div>
                       <PeriodBadge periodId={event.periodId} compact />
                     </div>
                     <h3 className="mt-1.5 font-serif-title text-sm font-bold text-[#1F1B18] group-hover:text-[#8C1D18]">

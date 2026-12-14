@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, BookOpen, Calendar, Search, User, X } from 'lucide-react';
-import { searchHistory } from '../data';
+import { EVENTS, FIGURES, searchHistory } from '../data';
 import { PeriodBadge } from './PeriodBadge';
 import { resolveAssetPath } from '../utils/asset';
 
@@ -115,7 +115,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                 ))}
               </div>
               <p className="pt-2 text-xs leading-relaxed text-[#7A7067]">
-                支持多词组合搜索，覆盖全部 30 个重大历史事件的背景、经过概述与历史影响，以及 15 位历史人物的生平大事记。
+                支持多词组合搜索，覆盖全部 {EVENTS.length} 件历史事件（含重大里程碑与阶段衔接节点）的背景、经过概述与历史影响，以及 {FIGURES.length} 位历史人物的生平大事记。
               </p>
             </div>
           ) : totalCount === 0 ? (
@@ -196,6 +196,15 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                           <div className="flex flex-wrap items-center gap-2">
                             <span className="font-serif-title text-sm font-semibold text-[#1F1B18] group-hover:text-[#8C1D18]">
                               {evt.title}
+                            </span>
+                            <span
+                              className={`rounded-xs px-1.5 py-0.5 text-[10px] font-medium ${
+                                evt.significance === 'major'
+                                  ? 'bg-[#8C1D18]/10 text-[#8C1D18]'
+                                  : 'bg-[#B08D57]/15 text-[#8A6A36]'
+                              }`}
+                            >
+                              {evt.significance === 'major' ? '重大' : '衔接'}
                             </span>
                             <PeriodBadge periodId={evt.periodId} compact />
                           </div>

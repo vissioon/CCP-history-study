@@ -1,6 +1,14 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Calendar, ChevronRight, History, MapPin, Users } from 'lucide-react';
-import { EVENTS, FIGURES, PERIODS, getEventsByPeriod, getEventsForFigure } from '../data';
+import {
+  EVENTS,
+  FIGURES,
+  MAJOR_EVENTS,
+  MINOR_EVENTS,
+  PERIODS,
+  getEventsByPeriod,
+  getEventsForFigure,
+} from '../data';
 import { ArchivalImage } from '../components/ArchivalImage';
 import { PeriodBadge } from '../components/PeriodBadge';
 import { resolveAssetPath } from '../utils/asset';
@@ -50,15 +58,21 @@ export function HomePage() {
                 className="inline-flex items-center gap-2 rounded-sm bg-[#8C1D18] px-5 py-2.5 text-sm font-medium text-[#FAF7F2] shadow-xs transition hover:bg-[#6B1410]"
               >
                 <History className="h-4 w-4" />
-                <span>浏览百年时间线</span>
+                <span>浏览完整百年脉络</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
+                to="/timeline?scope=major"
+                className="inline-flex items-center gap-2 rounded-sm border border-[#8C1D18]/40 bg-[#FFFDF9] px-4 py-2.5 text-sm font-medium text-[#8C1D18] transition hover:border-[#8C1D18] hover:bg-[#8C1D18]/5"
+              >
+                <span>仅看重大里程碑</span>
+              </Link>
+              <Link
                 to="/figures"
-                className="inline-flex items-center gap-2 rounded-sm border border-[#B08D57] bg-[#FAF7F2] px-5 py-2.5 text-sm font-medium text-[#1F1B18] transition hover:border-[#8C1D18] hover:text-[#8C1D18]"
+                className="inline-flex items-center gap-2 rounded-sm border border-[#B08D57] bg-[#FAF7F2] px-4 py-2.5 text-sm font-medium text-[#1F1B18] transition hover:border-[#8C1D18] hover:text-[#8C1D18]"
               >
                 <Users className="h-4 w-4 text-[#8C1D18]" />
-                <span>查阅历史人物志</span>
+                <span>历史人物志</span>
               </Link>
             </div>
           </div>
@@ -67,7 +81,11 @@ export function HomePage() {
           <div className="grid grid-cols-2 gap-3 lg:col-span-4">
             {[
               { value: `${PERIODS.length}`, unit: '卷', label: '权威历史分期' },
-              { value: `${EVENTS.length}`, unit: '件', label: '重大历史事件' },
+              {
+                value: `${EVENTS.length}`,
+                unit: '件',
+                label: `${MAJOR_EVENTS.length}重大 · ${MINOR_EVENTS.length}衔接`,
+              },
               { value: `${FIGURES.length}`, unit: '位', label: '代表历史人物' },
               { value: '100+', unit: '年', label: '砥砺奋斗征程' },
             ].map((stat) => (
@@ -110,7 +128,9 @@ export function HomePage() {
 
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {PERIODS.map((period) => {
-            const count = getEventsByPeriod(period.id).length;
+            const periodEvents = getEventsByPeriod(period.id);
+            const majorCount = periodEvents.filter((e) => e.significance === 'major').length;
+            const minorCount = periodEvents.length - majorCount;
             return (
               <Link
                 key={period.id}
@@ -153,7 +173,7 @@ export function HomePage() {
                 <div className="mt-5 flex items-center justify-between border-t border-[#E5DAC9]/70 pt-3.5 text-xs">
                   <span className="inline-flex items-center gap-1.5 text-[#7A7067]">
                     <BookOpen className="h-3.5 w-3.5 text-[#B08D57]" />
-                    收录 {count} 个核心历史事件
+                    共 {periodEvents.length} 件（{majorCount} 重大 · {minorCount} 衔接）
                   </span>
                   <span className="inline-flex items-center gap-1 font-medium text-[#8C1D18]">
                     进入本卷
@@ -195,7 +215,7 @@ export function HomePage() {
             >
               <div className="relative">
                 <ArchivalImage
-                  src={event.image}
+                  src={event.image ?? ''}
                   alt={event.title}
                   aspectClass="aspect-[16/10]"
                 />

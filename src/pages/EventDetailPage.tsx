@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   ChevronRight,
   Compass,
+  GitCommitHorizontal,
   MapPin,
   Quote,
   Sparkles,
@@ -14,8 +15,10 @@ import {
   Users,
 } from 'lucide-react';
 import {
+  EVENTS,
   getAdjacentEvents,
   getEventById,
+  getEventSequenceIndex,
   getFiguresForEvent,
   getPeriodById,
 } from '../data';
@@ -50,6 +53,8 @@ export function EventDetailPage() {
   const period = getPeriodById(event.periodId);
   const linkedFigures = getFiguresForEvent(event);
   const { prev, next } = getAdjacentEvents(event.id);
+  const seqIndex = getEventSequenceIndex(event.id);
+  const isMajor = event.significance === 'major';
 
   const jumpToSection = (sectionId: string) => {
     const el = document.getElementById(sectionId);
@@ -88,12 +93,23 @@ export function EventDetailPage() {
       {/* 事件档案头部 */}
       <header className="mt-5 rounded-md border border-[#E5DAC9] bg-[#FFFDF9] p-5 sm:p-8">
         <div className="flex flex-wrap items-center gap-2.5">
+          {isMajor ? (
+            <span className="inline-flex items-center gap-1 rounded-xs bg-[#8C1D18] px-2 py-0.5 text-xs font-medium text-[#FAF7F2]">
+              <Sparkles className="h-3 w-3" />
+              重大里程碑
+            </span>
+          ) : (
+            <span className="inline-flex items-center gap-1 rounded-xs border border-[#B08D57]/50 bg-[#B08D57]/12 px-2 py-0.5 text-xs font-medium text-[#8A6A36]">
+              <GitCommitHorizontal className="h-3.5 w-3.5" />
+              阶段衔接节点
+            </span>
+          )}
           <PeriodBadge periodId={event.periodId} />
           <span className="rounded-xs bg-[#F3ECE1] px-2.5 py-0.5 text-xs font-medium text-[#453E38]">
             {event.category}
           </span>
           <span className="ml-auto font-serif-title text-xs text-[#7A7067]">
-            第 {String(event.sortOrder).padStart(2, '0')} 编目
+            编年序号 {String(seqIndex).padStart(2, '0')} / {EVENTS.length}
           </span>
         </div>
 
@@ -135,17 +151,19 @@ export function EventDetailPage() {
           ))}
         </div>
 
-        {/* 主配图 */}
-        <div className="mt-6">
-          <ArchivalImage
-            src={event.image}
-            alt={event.title}
-            caption={event.imageCaption}
-            credit={event.imageCredit}
-            aspectClass="aspect-[16/9] max-h-[480px]"
-            enableLightbox
-          />
-        </div>
+        {/* 主配图（重大事件展示历史高清配图，支持灯箱放大） */}
+        {event.image && (
+          <div className="mt-6">
+            <ArchivalImage
+              src={event.image}
+              alt={event.title}
+              caption={event.imageCaption}
+              credit={event.imageCredit}
+              aspectClass="aspect-[16/9] max-h-[480px]"
+              enableLightbox
+            />
+          </div>
+        )}
       </header>
 
       {/* 正文与右侧关联人物脉络 */}
@@ -346,9 +364,12 @@ export function EventDetailPage() {
             to={`/events/${prev.id}`}
             className="group flex flex-col rounded-md border border-[#E5DAC9] bg-[#FFFDF9] p-4 transition hover:border-[#8C1D18]/50 hover:shadow-xs"
           >
-            <span className="inline-flex items-center gap-1 text-xs text-[#7A7067]">
+            <span className="inline-flex items-center gap-1.5 text-xs text-[#7A7067]">
               <ArrowLeft className="h-3.5 w-3.5 transition group-hover:-translate-x-0.5" />
-              上一历史事件 · {prev.year}年
+              上一事件 · {prev.year}年
+              <span className="rounded-xs bg-[#F3ECE1] px-1.5 py-0.5 text-[10px] text-[#6B5A45]">
+                {prev.significance === 'major' ? '重大' : '衔接'}
+              </span>
             </span>
             <span className="mt-1.5 font-serif-title text-base font-bold text-[#1F1B18] group-hover:text-[#8C1D18]">
               {prev.title}
@@ -363,8 +384,11 @@ export function EventDetailPage() {
             to={`/events/${next.id}`}
             className="group flex flex-col items-end rounded-md border border-[#E5DAC9] bg-[#FFFDF9] p-4 text-right transition hover:border-[#8C1D18]/50 hover:shadow-xs"
           >
-            <span className="inline-flex items-center gap-1 text-xs text-[#7A7067]">
-              下一历史事件 · {next.year}年
+            <span className="inline-flex items-center gap-1.5 text-xs text-[#7A7067]">
+              <span className="rounded-xs bg-[#F3ECE1] px-1.5 py-0.5 text-[10px] text-[#6B5A45]">
+                {next.significance === 'major' ? '重大' : '衔接'}
+              </span>
+              下一事件 · {next.year}年
               <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
             </span>
             <span className="mt-1.5 font-serif-title text-base font-bold text-[#1F1B18] group-hover:text-[#8C1D18]">
